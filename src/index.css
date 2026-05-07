@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #F7F5F2;
+  --color-brand-off: #EFE9E1;
+  --color-brand-cardboard: #9B6B43;
+  --color-brand-dark: #5E3E26;
+  --color-brand-ink: #1F1F1F;
+  --color-brand-beige: #D9C2A7;
+  
+  --font-sans: 'stc', ui-sans-serif, system-ui, sans-serif;
+  --font-stc: 'stc';
+
+  --shadow-soft: 0 20px 40px -15px rgba(94, 62, 38, 0.15);
+  --shadow-primary: 0 10px 20px -5px rgba(155, 107, 67, 0.4);
+  --shadow-glass: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  font-family: var(--font-stc), sans-serif;
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-ink);
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply bg-white/45 backdrop-blur-md border-b border-white/30;
+  }
+  
+  .glass-card {
+    @apply bg-white/45 backdrop-blur-[15px] border border-white/30 shadow-glass rounded-none transition-transform duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-brand-cardboard text-white px-7 py-3.5 rounded-none font-semibold shadow-primary transition-all duration-300 hover:-translate-y-1 active:translate-y-0 text-center flex items-center justify-center;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-brand-dark px-7 py-3.5 rounded-none font-semibold border border-black/5 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 text-center flex items-center justify-center;
+  }
+}
